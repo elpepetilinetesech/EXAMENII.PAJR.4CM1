@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Food Truck | Eliminar Producto</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a></li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item d-flex align-items-center pr-3">
+                <i class="fas fa-user-circle fa-2x text-secondary mr-2"></i>
+                <span class="font-weight-bold text-dark text-uppercase" th:text="${nombreUsuario}">Usuario</span>
+            </li>
+        </ul>
+    </nav>
+
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <a href="#" class="brand-link">
+            <span class="brand-text font-weight-light ml-3">Food Truck PJR</span>
+        </a>
+        <div class="sidebar">
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+                    <li class="nav-item"><a th:href="@{/inicio}" class="nav-link"><i class="nav-icon fas fa-home"></i><p>Inicio</p></a></li>
+                    <li class="nav-item"><a th:href="@{/productos}" class="nav-link active"><i class="nav-icon fas fa-box"></i><p>Productos</p></a></li>
+                    <li class="nav-item"><a th:href="@{/ventas}" class="nav-link"><i class="nav-icon fas fa-shopping-cart"></i><p>Ventas</p></a></li>
+                    <li class="nav-item"><a th:href="@{/facturacion}" class="nav-link"><i class="nav-icon fas fa-file-invoice-dollar"></i><p>Facturación</p></a></li>
+                    <li class="nav-header">SESIÓN</li>
+                    <li class="nav-item"><a th:href="@{/auth/login}" class="nav-link text-danger"><i class="nav-icon fas fa-sign-out-alt"></i><p>Salir</p></a></li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <div class="content-wrapper">
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Eliminar Producto</h1>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card card-danger">
+                            <div class="card-header">
+                                <h3 class="card-title">Confirmar Eliminación</h3>
+                            </div>
+
+                            <form th:action="@{/productos/eliminar/{id}(id=${producto.id})}" method="post">
+                                <div class="card-body">
+                                    <div class="alert alert-warning">
+                                        <h5><i class="icon fas fa-exclamation-triangle"></i> ¡Atención!</h5>
+                                        ¿Estás seguro de que deseas eliminar permanentemente este producto de tu menú?
+                                    </div>
+
+                                    <ul class="list-group list-group-unbordered mb-3">
+                                        <li class="list-group-item">
+                                            <b>Nombre:</b> <a class="float-right text-dark" th:text="${producto.nombre}">Nombre</a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <b>Precio:</b> <a class="float-right text-dark" th:text="'$' + ${producto.precio}">$0.00</a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <b>Stock disponible:</b> <a class="float-right text-dark" th:text="${producto.stock}">0</a>
+                                        </li>
+                                    </ul>
+                                    <p class="text-danger text-center"><strong>Esta acción no se puede deshacer.</strong></p>
+                                </div>
+
+                                <div class="card-footer text-right">
+                                    <a th:href="@{/productos}" class="btn btn-secondary">Cancelar</a>
+                                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Sí, Eliminar</button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script src="/plugins/jquery/jquery.min.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/dist/js/adminlte.min.js"></script>
+</body>
+</html>

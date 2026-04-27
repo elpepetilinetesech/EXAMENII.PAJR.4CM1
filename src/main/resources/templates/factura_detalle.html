@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Food Truck | Invoice</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item d-flex align-items-center pr-3">
+                <a th:href="@{/facturacion}" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left"></i> Volver a Facturas</a>
+            </li>
+        </ul>
+    </nav>
+
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <a href="#" class="brand-link"><span class="brand-text font-weight-light ml-3">Food Truck PJR</span></a>
+        <div class="sidebar">
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+                    <li class="nav-item"><a th:href="@{/inicio}" class="nav-link"><i class="nav-icon fas fa-home"></i><p>Inicio</p></a></li>
+                    <li class="nav-item"><a th:href="@{/productos}" class="nav-link"><i class="nav-icon fas fa-box"></i><p>Productos</p></a></li>
+                    <li class="nav-item"><a th:href="@{/ventas}" class="nav-link"><i class="nav-icon fas fa-shopping-cart"></i><p>Ventas</p></a></li>
+                    <li class="nav-item"><a th:href="@{/facturacion}" class="nav-link active"><i class="nav-icon fas fa-file-invoice-dollar"></i><p>Facturación</p></a></li>
+                    <li class="nav-item"><a th:href="@{/auth/login}" class="nav-link text-danger"><i class="nav-icon fas fa-sign-out-alt"></i><p>Salir</p></a></li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <div class="content-wrapper">
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6"><h1>Factura Oficial</h1></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="invoice p-3 mb-3">
+                            <div class="row">
+                                <div class="col-12">
+                                    <h4>
+                                        <i class="fas fa-hamburger"></i> Food Truck PJR, Inc.
+                                        <small class="float-right">Fecha: <span th:text="${#temporals.format(venta.fecha, 'dd/MM/yyyy')}"></span></small>
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <div class="row invoice-info">
+                                <div class="col-sm-4 invoice-col">
+                                    De:
+                                    <address>
+                                        <strong>Food Truck PJR</strong><br>
+                                        UPIIZ Campus Zacatecas<br>
+                                        Teléfono: (492) 123-4567<br>
+                                        Email: contacto@foodtruckpjr.com
+                                    </address>
+                                </div>
+                                <div class="col-sm-4 invoice-col">
+                                    Para (Cliente):
+                                    <address>
+                                        <strong th:text="${venta.cliente}">John Doe</strong><br>
+                                        Consumidor Final<br>
+                                    </address>
+                                </div>
+                                <div class="col-sm-4 invoice-col">
+                                    <b>Factura #<span th:text="${venta.id}">007612</span></b><br>
+                                    <br>
+                                    <b>Atendido por:</b> <span th:text="${nombreUsuario}">Admin</span>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-12 table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                        <tr>
+                                            <th>Cant.</th>
+                                            <th>Producto</th>
+                                            <th>Descripción</th>
+                                            <th>Subtotal</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr th:each="detalle : ${detalles}">
+                                            <td th:text="${detalle.cantidad}">1</td>
+                                            <td th:text="${detalle.producto.nombre}">Hamburguesa</td>
+                                            <td th:text="${detalle.producto.descripcion}">Con queso</td>
+                                            <td th:text="'$' + ${detalle.subtotal}">$50.00</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6">
+                                    <p class="lead">Métodos de pago aceptados:</p>
+                                    <img src="/dist/img/credit/visa.png" alt="Visa">
+                                    <img src="/dist/img/credit/mastercard.png" alt="Mastercard">
+                                    <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                        ¡Gracias por su preferencia! Vuelva pronto a probar nuestras especialidades.
+                                    </p>
+                                </div>
+                                <div class="col-6">
+                                    <p class="lead">Total a Pagar</p>
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <tr>
+                                                <th style="width:50%">Total Final:</th>
+                                                <td><strong th:text="'$' + ${venta.total}">$265.24</strong></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-print">
+                                <div class="col-12">
+                                    <a href="#" onclick="window.print();" rel="noopener" target="_blank" class="btn btn-default"><i class="fas fa-print"></i> Imprimir Ticket</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script src="/plugins/jquery/jquery.min.js"></script>
+<script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/dist/js/adminlte.min.js"></script>
+</body>
+</html>
